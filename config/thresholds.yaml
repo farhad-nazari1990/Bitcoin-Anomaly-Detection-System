@@ -1,0 +1,14 @@
+anomaly_levels:
+  critical: 0.85
+  high: 0.7
+  low: 0.4
+  medium: 0.55
+thresholds:
+  crypto:
+    volatility_high: 0.05
+    volatility_medium: 0.03
+    volume_multiplier: 3.0
+  forex:
+    volatility_high: 0.02
+    volatility_medium: 0.01
+    volume_multiplier: 2.5

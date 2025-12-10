@@ -1,0 +1,822 @@
+2025-12-07 19:37:09 - anomaly_detection - INFO - Loaded config: params.yaml
+2025-12-07 19:37:09 - anomaly_detection - INFO - Loaded config: symbols.yaml
+2025-12-07 19:37:09 - anomaly_detection - INFO - Loaded config: thresholds.yaml
+2025-12-07 19:37:51 - anomaly_detection - INFO - Fetching data for BTC (BTC-USD)
+2025-12-07 19:37:52 - anomaly_detection - ERROR - Error fetching BTC: Can only use .str accessor with Index, not MultiIndex
+2025-12-07 19:37:52 - anomaly_detection - INFO - Fetching data for ETH (ETH-USD)
+2025-12-07 19:37:52 - anomaly_detection - ERROR - Error fetching ETH: Can only use .str accessor with Index, not MultiIndex
+2025-12-07 19:37:52 - anomaly_detection - INFO - Fetching data for EURUSD (EURUSD=X)
+2025-12-07 19:37:52 - anomaly_detection - ERROR - Error fetching EURUSD: Can only use .str accessor with Index, not MultiIndex
+2025-12-07 19:38:51 - anomaly_detection - INFO - Processing BTC
+2025-12-07 19:38:51 - anomaly_detection - INFO - Cleaned data: 8760 records
+2025-12-07 19:38:51 - anomaly_detection - INFO - Saved processed data: data/processed/BTC_processed.csv
+2025-12-07 19:38:51 - anomaly_detection - INFO - Processed 1 symbols
+2025-12-07 19:39:12 - anomaly_detection - INFO - Loaded processed data for BTC: 8760 records
+2025-12-07 19:39:12 - anomaly_detection - INFO - Building features for BTC
+2025-12-07 19:39:12 - anomaly_detection - INFO - Loaded processed data for BTC: 8760 records
+2025-12-07 19:39:13 - anomaly_detection - INFO - Built 48 features, 8736 samples
+2025-12-07 19:39:14 - anomaly_detection - INFO - Saved features: data/features/BTC_features.csv
+2025-12-07 19:39:30 - anomaly_detection - INFO - Score fusion weights: {'isolation_forest': 0.4, 'rolling_mad': 0.25, 'bollinger': 0.2, 'cusum': 0.15}
+2025-12-07 19:39:30 - anomaly_detection - INFO - ================================================================================
+2025-12-07 19:39:30 - anomaly_detection - INFO - Running pipeline for BTC (crypto)
+2025-12-07 19:39:30 - anomaly_detection - INFO - ================================================================================
+2025-12-07 19:39:30 - anomaly_detection - INFO - Step 1: Loading features
+2025-12-07 19:39:31 - anomaly_detection - INFO - Loaded features for BTC: (8736, 48)
+2025-12-07 19:39:31 - anomaly_detection - INFO - Loaded features: (8736, 48)
+2025-12-07 19:39:31 - anomaly_detection - INFO - Step 2: Running anomaly detectors
+2025-12-07 19:39:31 - anomaly_detection - INFO -   - Isolation Forest
+2025-12-07 19:39:31 - anomaly_detection - INFO - Selected 21 features for Isolation Forest
+2025-12-07 19:39:31 - anomaly_detection - INFO - Isolation Forest model fitted
+2025-12-07 19:39:31 - anomaly_detection - INFO -   - Rolling MAD
+2025-12-07 19:39:31 - anomaly_detection - INFO - Running Rolling MAD detector
+2025-12-07 19:39:32 - anomaly_detection - INFO - MAD detector found 558 anomalies
+2025-12-07 19:39:32 - anomaly_detection - INFO -   - Bollinger Bands
+2025-12-07 19:39:32 - anomaly_detection - INFO - Running Bollinger detector
+2025-12-07 19:39:32 - anomaly_detection - INFO - Bollinger detector found 175 anomalies
+2025-12-07 19:39:32 - anomaly_detection - INFO -   - CUSUM
+2025-12-07 19:39:32 - anomaly_detection - INFO - Running CUSUM detector
+2025-12-07 19:39:32 - anomaly_detection - INFO - CUSUM detector found 0 change points
+2025-12-07 19:39:32 - anomaly_detection - INFO - Step 3: Fusing detector scores
+2025-12-07 19:39:32 - anomaly_detection - INFO - Composite score computed: 0 anomalies detected
+2025-12-07 19:39:32 - anomaly_detection - INFO - Step 4: Classifying anomalies
+2025-12-07 19:39:32 - anomaly_detection - INFO - Classifying anomalies for crypto
+2025-12-07 19:39:32 - anomaly_detection - INFO - No anomalies to classify
+2025-12-07 19:39:32 - anomaly_detection - INFO - Step 5: Generating visualizations
+2025-12-07 19:39:32 - anomaly_detection - INFO - Generating all plots for BTC
+2025-12-07 19:39:51 - anomaly_detection - INFO - Saved timeline plot: reports/plots/BTC_timeline.png
+2025-12-07 19:39:52 - anomaly_detection - INFO - Saved heatmap: reports/plots/BTC_heatmap.png
+2025-12-07 19:40:10 - anomaly_detection - INFO - Saved comprehensive plot: reports/plots/BTC_comprehensive.png
+2025-12-07 19:40:12 - anomaly_detection - INFO - Saved detector comparison: reports/plots/BTC_detector_comparison.png
+2025-12-07 19:40:12 - anomaly_detection - INFO - All plots generated for BTC
+2025-12-07 19:40:12 - anomaly_detection - INFO - Step 6: Saving results
+2025-12-07 19:40:12 - anomaly_detection - INFO - Saved results: reports/anomalies/BTC_anomalies.csv
+2025-12-07 19:40:12 - anomaly_detection - INFO - Saved summary report: reports/anomalies/BTC_summary.txt
+2025-12-07 19:40:12 - anomaly_detection - INFO - Pipeline complete for BTC
+2025-12-07 19:40:12 - anomaly_detection - INFO - ================================================================================
+2025-12-07 19:40:12 - anomaly_detection - INFO - Running pipeline for ETH (crypto)
+2025-12-07 19:40:12 - anomaly_detection - INFO - ================================================================================
+2025-12-07 19:40:12 - anomaly_detection - INFO - Step 1: Loading features
+2025-12-07 19:40:12 - anomaly_detection - ERROR - Error processing ETH: Feature data not found: data/features/ETH_features.csv
+Traceback (most recent call last):
+  File "/content/drive/MyDrive/project/anomaly detection system/src/pipeline/full_pipeline.py", line 61, in run_symbol
+    features = data_loader.load_features(symbol)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/content/drive/MyDrive/project/anomaly detection system/src/data/loaders.py", line 52, in load_features
+    raise FileNotFoundError(f"Feature data not found: {filepath}")
+FileNotFoundError: Feature data not found: data/features/ETH_features.csv
+2025-12-07 19:40:12 - anomaly_detection - INFO - ================================================================================
+2025-12-07 19:40:12 - anomaly_detection - INFO - Running pipeline for EURUSD (forex)
+2025-12-07 19:40:12 - anomaly_detection - INFO - ================================================================================
+2025-12-07 19:40:12 - anomaly_detection - INFO - Step 1: Loading features
+2025-12-07 19:40:12 - anomaly_detection - ERROR - Error processing EURUSD: Feature data not found: data/features/EURUSD_features.csv
+Traceback (most recent call last):
+  File "/content/drive/MyDrive/project/anomaly detection system/src/pipeline/full_pipeline.py", line 61, in run_symbol
+    features = data_loader.load_features(symbol)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/content/drive/MyDrive/project/anomaly detection system/src/data/loaders.py", line 52, in load_features
+    raise FileNotFoundError(f"Feature data not found: {filepath}")
+FileNotFoundError: Feature data not found: data/features/EURUSD_features.csv
+2025-12-08 12:12:22 - anomaly_detection - INFO - Processing BTC
+2025-12-08 12:12:23 - anomaly_detection - INFO - Cleaned data: 8760 records
+2025-12-08 12:12:24 - anomaly_detection - INFO - Saved processed data: data/processed/BTC_processed.csv
+2025-12-08 12:12:24 - anomaly_detection - INFO - Processing ETH
+2025-12-08 12:12:24 - anomaly_detection - INFO - Cleaned data: 8760 records
+2025-12-08 12:12:24 - anomaly_detection - INFO - Saved processed data: data/processed/ETH_processed.csv
+2025-12-08 12:12:24 - anomaly_detection - INFO - Processing EURUSD
+2025-12-08 12:12:24 - anomaly_detection - INFO - Cleaned data: 8760 records
+2025-12-08 12:12:24 - anomaly_detection - INFO - Saved processed data: data/processed/EURUSD_processed.csv
+2025-12-08 12:12:24 - anomaly_detection - INFO - Processed 3 symbols
+2025-12-08 12:13:10 - anomaly_detection - INFO - Loaded config: params.yaml
+2025-12-08 12:13:10 - anomaly_detection - INFO - Loaded config: symbols.yaml
+2025-12-08 12:13:10 - anomaly_detection - INFO - Loaded config: thresholds.yaml
+2025-12-08 12:13:10 - anomaly_detection - INFO - Loaded processed data for BTC: 8760 records
+2025-12-08 12:13:10 - anomaly_detection - INFO - Loaded processed data for ETH: 8760 records
+2025-12-08 12:13:10 - anomaly_detection - INFO - Loaded processed data for EURUSD: 8760 records
+2025-12-08 12:13:10 - anomaly_detection - INFO - Building features for BTC
+2025-12-08 12:13:10 - anomaly_detection - INFO - Loaded processed data for BTC: 8760 records
+2025-12-08 12:13:11 - anomaly_detection - INFO - Built 48 features, 8736 samples
+2025-12-08 12:13:14 - anomaly_detection - INFO - Saved features: data/features/BTC_features.csv
+2025-12-08 12:13:14 - anomaly_detection - INFO - Building features for ETH
+2025-12-08 12:13:14 - anomaly_detection - INFO - Loaded processed data for ETH: 8760 records
+2025-12-08 12:13:15 - anomaly_detection - INFO - Built 48 features, 8736 samples
+2025-12-08 12:13:15 - anomaly_detection - INFO - Saved features: data/features/ETH_features.csv
+2025-12-08 12:13:15 - anomaly_detection - INFO - Building features for EURUSD
+2025-12-08 12:13:15 - anomaly_detection - INFO - Loaded processed data for EURUSD: 8760 records
+2025-12-08 12:13:16 - anomaly_detection - INFO - Built 48 features, 8736 samples
+2025-12-08 12:13:17 - anomaly_detection - INFO - Saved features: data/features/EURUSD_features.csv
+2025-12-08 12:13:33 - anomaly_detection - INFO - Score fusion weights: {'isolation_forest': 0.4, 'rolling_mad': 0.25, 'bollinger': 0.2, 'cusum': 0.15}
+2025-12-08 12:13:33 - anomaly_detection - INFO - ================================================================================
+2025-12-08 12:13:33 - anomaly_detection - INFO - Running pipeline for BTC (crypto)
+2025-12-08 12:13:33 - anomaly_detection - INFO - ================================================================================
+2025-12-08 12:13:33 - anomaly_detection - INFO - Step 1: Loading features
+2025-12-08 12:13:33 - anomaly_detection - INFO - Loaded features for BTC: (8736, 48)
+2025-12-08 12:13:33 - anomaly_detection - INFO - Loaded features: (8736, 48)
+2025-12-08 12:13:33 - anomaly_detection - INFO - Step 2: Running anomaly detectors
+2025-12-08 12:13:33 - anomaly_detection - INFO -   - Isolation Forest
+2025-12-08 12:13:33 - anomaly_detection - INFO - Selected 21 features for Isolation Forest
+2025-12-08 12:13:33 - anomaly_detection - INFO - Isolation Forest model fitted
+2025-12-08 12:13:34 - anomaly_detection - INFO -   - Rolling MAD
+2025-12-08 12:13:34 - anomaly_detection - INFO - Running Rolling MAD detector
+2025-12-08 12:13:34 - anomaly_detection - INFO - MAD detector found 615 anomalies
+2025-12-08 12:13:34 - anomaly_detection - INFO -   - Bollinger Bands
+2025-12-08 12:13:34 - anomaly_detection - INFO - Running Bollinger detector
+2025-12-08 12:13:34 - anomaly_detection - INFO - Bollinger detector found 210 anomalies
+2025-12-08 12:13:34 - anomaly_detection - INFO -   - CUSUM
+2025-12-08 12:13:34 - anomaly_detection - INFO - Running CUSUM detector
+2025-12-08 12:13:34 - anomaly_detection - INFO - CUSUM detector found 0 change points
+2025-12-08 12:13:34 - anomaly_detection - INFO - Step 3: Fusing detector scores
+2025-12-08 12:13:34 - anomaly_detection - INFO - Composite score computed: 62 anomalies detected
+2025-12-08 12:13:34 - anomaly_detection - INFO - Step 4: Classifying anomalies
+2025-12-08 12:13:34 - anomaly_detection - INFO - Classifying anomalies for crypto
+2025-12-08 12:13:34 - anomaly_detection - ERROR - Error processing BTC: 'crypto'
+Traceback (most recent call last):
+  File "/content/drive/MyDrive/project/anomaly detection system/src/pipeline/full_pipeline.py", line 91, in run_symbol
+    classified_results = self.classifier.classify_anomalies(
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/content/drive/MyDrive/project/anomaly detection system/src/classification/classifier.py", line 141, in classify_anomalies
+    vol_spike = self.classify_volatility_spike(features, asset_type)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/content/drive/MyDrive/project/anomaly detection system/src/classification/classifier.py", line 39, in classify_volatility_spike
+    threshold = self.thresholds[asset_type]['volatility_high']
+                ~~~~~~~~~~~~~~~^^^^^^^^^^^^
+KeyError: 'crypto'
+2025-12-08 12:13:36 - anomaly_detection - INFO - ================================================================================
+2025-12-08 12:13:36 - anomaly_detection - INFO - Running pipeline for ETH (crypto)
+2025-12-08 12:13:36 - anomaly_detection - INFO - ================================================================================
+2025-12-08 12:13:36 - anomaly_detection - INFO - Step 1: Loading features
+2025-12-08 12:13:36 - anomaly_detection - INFO - Loaded features for ETH: (8736, 48)
+2025-12-08 12:13:36 - anomaly_detection - INFO - Loaded features: (8736, 48)
+2025-12-08 12:13:36 - anomaly_detection - INFO - Step 2: Running anomaly detectors
+2025-12-08 12:13:36 - anomaly_detection - INFO -   - Isolation Forest
+2025-12-08 12:13:36 - anomaly_detection - INFO - Selected 21 features for Isolation Forest
+2025-12-08 12:13:36 - anomaly_detection - INFO - Isolation Forest model fitted
+2025-12-08 12:13:36 - anomaly_detection - INFO -   - Rolling MAD
+2025-12-08 12:13:36 - anomaly_detection - INFO - Running Rolling MAD detector
+2025-12-08 12:13:37 - anomaly_detection - INFO - MAD detector found 606 anomalies
+2025-12-08 12:13:37 - anomaly_detection - INFO -   - Bollinger Bands
+2025-12-08 12:13:37 - anomaly_detection - INFO - Running Bollinger detector
+2025-12-08 12:13:37 - anomaly_detection - INFO - Bollinger detector found 215 anomalies
+2025-12-08 12:13:37 - anomaly_detection - INFO -   - CUSUM
+2025-12-08 12:13:37 - anomaly_detection - INFO - Running CUSUM detector
+2025-12-08 12:13:37 - anomaly_detection - INFO - CUSUM detector found 0 change points
+2025-12-08 12:13:37 - anomaly_detection - INFO - Step 3: Fusing detector scores
+2025-12-08 12:13:37 - anomaly_detection - INFO - Composite score computed: 60 anomalies detected
+2025-12-08 12:13:37 - anomaly_detection - INFO - Step 4: Classifying anomalies
+2025-12-08 12:13:37 - anomaly_detection - INFO - Classifying anomalies for crypto
+2025-12-08 12:13:37 - anomaly_detection - ERROR - Error processing ETH: 'crypto'
+Traceback (most recent call last):
+  File "/content/drive/MyDrive/project/anomaly detection system/src/pipeline/full_pipeline.py", line 91, in run_symbol
+    classified_results = self.classifier.classify_anomalies(
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/content/drive/MyDrive/project/anomaly detection system/src/classification/classifier.py", line 141, in classify_anomalies
+    vol_spike = self.classify_volatility_spike(features, asset_type)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/content/drive/MyDrive/project/anomaly detection system/src/classification/classifier.py", line 39, in classify_volatility_spike
+    threshold = self.thresholds[asset_type]['volatility_high']
+                ~~~~~~~~~~~~~~~^^^^^^^^^^^^
+KeyError: 'crypto'
+2025-12-08 12:13:37 - anomaly_detection - INFO - ================================================================================
+2025-12-08 12:13:37 - anomaly_detection - INFO - Running pipeline for EURUSD (forex)
+2025-12-08 12:13:37 - anomaly_detection - INFO - ================================================================================
+2025-12-08 12:13:37 - anomaly_detection - INFO - Step 1: Loading features
+2025-12-08 12:13:37 - anomaly_detection - INFO - Loaded features for EURUSD: (8736, 48)
+2025-12-08 12:13:37 - anomaly_detection - INFO - Loaded features: (8736, 48)
+2025-12-08 12:13:37 - anomaly_detection - INFO - Step 2: Running anomaly detectors
+2025-12-08 12:13:37 - anomaly_detection - INFO -   - Isolation Forest
+2025-12-08 12:13:37 - anomaly_detection - INFO - Selected 21 features for Isolation Forest
+2025-12-08 12:13:37 - anomaly_detection - INFO - Isolation Forest model fitted
+2025-12-08 12:13:37 - anomaly_detection - INFO -   - Rolling MAD
+2025-12-08 12:13:37 - anomaly_detection - INFO - Running Rolling MAD detector
+2025-12-08 12:13:38 - anomaly_detection - INFO - MAD detector found 638 anomalies
+2025-12-08 12:13:38 - anomaly_detection - INFO -   - Bollinger Bands
+2025-12-08 12:13:38 - anomaly_detection - INFO - Running Bollinger detector
+2025-12-08 12:13:38 - anomaly_detection - INFO - Bollinger detector found 195 anomalies
+2025-12-08 12:13:38 - anomaly_detection - INFO -   - CUSUM
+2025-12-08 12:13:38 - anomaly_detection - INFO - Running CUSUM detector
+2025-12-08 12:13:38 - anomaly_detection - INFO - CUSUM detector found 0 change points
+2025-12-08 12:13:38 - anomaly_detection - INFO - Step 3: Fusing detector scores
+2025-12-08 12:13:38 - anomaly_detection - INFO - Composite score computed: 70 anomalies detected
+2025-12-08 12:13:38 - anomaly_detection - INFO - Step 4: Classifying anomalies
+2025-12-08 12:13:38 - anomaly_detection - INFO - Classifying anomalies for forex
+2025-12-08 12:13:38 - anomaly_detection - ERROR - Error processing EURUSD: 'forex'
+Traceback (most recent call last):
+  File "/content/drive/MyDrive/project/anomaly detection system/src/pipeline/full_pipeline.py", line 91, in run_symbol
+    classified_results = self.classifier.classify_anomalies(
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/content/drive/MyDrive/project/anomaly detection system/src/classification/classifier.py", line 141, in classify_anomalies
+    vol_spike = self.classify_volatility_spike(features, asset_type)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/content/drive/MyDrive/project/anomaly detection system/src/classification/classifier.py", line 39, in classify_volatility_spike
+    threshold = self.thresholds[asset_type]['volatility_high']
+                ~~~~~~~~~~~~~~~^^^^^^^^^^^^
+KeyError: 'forex'
+2025-12-08 12:15:07 - anomaly_detection - INFO - Loaded config: params.yaml
+2025-12-08 12:15:07 - anomaly_detection - INFO - Loaded config: symbols.yaml
+2025-12-08 12:15:07 - anomaly_detection - INFO - Loaded config: thresholds.yaml
+2025-12-08 12:15:07 - anomaly_detection - INFO - Processing BTC
+2025-12-08 12:15:07 - anomaly_detection - INFO - Cleaned data: 8760 records
+2025-12-08 12:15:07 - anomaly_detection - INFO - Saved processed data: data/processed/BTC_processed.csv
+2025-12-08 12:15:07 - anomaly_detection - INFO - Processing ETH
+2025-12-08 12:15:07 - anomaly_detection - INFO - Cleaned data: 8760 records
+2025-12-08 12:15:07 - anomaly_detection - INFO - Saved processed data: data/processed/ETH_processed.csv
+2025-12-08 12:15:07 - anomaly_detection - INFO - Processing EURUSD
+2025-12-08 12:15:07 - anomaly_detection - INFO - Cleaned data: 8760 records
+2025-12-08 12:15:07 - anomaly_detection - INFO - Saved processed data: data/processed/EURUSD_processed.csv
+2025-12-08 12:15:07 - anomaly_detection - INFO - Processed 3 symbols
+2025-12-08 12:15:07 - anomaly_detection - INFO - Loaded processed data for BTC: 8760 records
+2025-12-08 12:15:07 - anomaly_detection - INFO - Loaded processed data for ETH: 8760 records
+2025-12-08 12:15:07 - anomaly_detection - INFO - Loaded processed data for EURUSD: 8760 records
+2025-12-08 12:15:07 - anomaly_detection - INFO - Building features for BTC
+2025-12-08 12:15:08 - anomaly_detection - INFO - Loaded processed data for BTC: 8760 records
+2025-12-08 12:15:08 - anomaly_detection - INFO - Built 48 features, 8736 samples
+2025-12-08 12:15:09 - anomaly_detection - INFO - Saved features: data/features/BTC_features.csv
+2025-12-08 12:15:09 - anomaly_detection - INFO - Building features for ETH
+2025-12-08 12:15:09 - anomaly_detection - INFO - Loaded processed data for ETH: 8760 records
+2025-12-08 12:15:10 - anomaly_detection - INFO - Built 48 features, 8736 samples
+2025-12-08 12:15:12 - anomaly_detection - INFO - Saved features: data/features/ETH_features.csv
+2025-12-08 12:15:12 - anomaly_detection - INFO - Building features for EURUSD
+2025-12-08 12:15:12 - anomaly_detection - INFO - Loaded processed data for EURUSD: 8760 records
+2025-12-08 12:15:13 - anomaly_detection - INFO - Built 48 features, 8736 samples
+2025-12-08 12:15:14 - anomaly_detection - INFO - Saved features: data/features/EURUSD_features.csv
+2025-12-08 12:15:14 - anomaly_detection - INFO - Score fusion weights: {'isolation_forest': 0.4, 'rolling_mad': 0.25, 'bollinger': 0.2, 'cusum': 0.15}
+2025-12-08 12:15:14 - anomaly_detection - INFO - ================================================================================
+2025-12-08 12:15:14 - anomaly_detection - INFO - Running pipeline for BTC (crypto)
+2025-12-08 12:15:14 - anomaly_detection - INFO - ================================================================================
+2025-12-08 12:15:14 - anomaly_detection - INFO - Step 1: Loading features
+2025-12-08 12:15:14 - anomaly_detection - INFO - Loaded features for BTC: (8736, 48)
+2025-12-08 12:15:14 - anomaly_detection - INFO - Loaded features: (8736, 48)
+2025-12-08 12:15:14 - anomaly_detection - INFO - Step 2: Running anomaly detectors
+2025-12-08 12:15:14 - anomaly_detection - INFO -   - Isolation Forest
+2025-12-08 12:15:14 - anomaly_detection - INFO - Selected 21 features for Isolation Forest
+2025-12-08 12:15:15 - anomaly_detection - INFO - Isolation Forest model fitted
+2025-12-08 12:15:15 - anomaly_detection - INFO -   - Rolling MAD
+2025-12-08 12:15:15 - anomaly_detection - INFO - Running Rolling MAD detector
+2025-12-08 12:15:15 - anomaly_detection - INFO - MAD detector found 615 anomalies
+2025-12-08 12:15:15 - anomaly_detection - INFO -   - Bollinger Bands
+2025-12-08 12:15:15 - anomaly_detection - INFO - Running Bollinger detector
+2025-12-08 12:15:15 - anomaly_detection - INFO - Bollinger detector found 210 anomalies
+2025-12-08 12:15:15 - anomaly_detection - INFO -   - CUSUM
+2025-12-08 12:15:15 - anomaly_detection - INFO - Running CUSUM detector
+2025-12-08 12:15:16 - anomaly_detection - INFO - CUSUM detector found 0 change points
+2025-12-08 12:15:16 - anomaly_detection - INFO - Step 3: Fusing detector scores
+2025-12-08 12:15:16 - anomaly_detection - INFO - Composite score computed: 62 anomalies detected
+2025-12-08 12:15:16 - anomaly_detection - INFO - Step 4: Classifying anomalies
+2025-12-08 12:15:16 - anomaly_detection - INFO - Classifying anomalies for crypto
+2025-12-08 12:15:16 - anomaly_detection - ERROR - Error processing BTC: 'crypto'
+Traceback (most recent call last):
+  File "/content/drive/MyDrive/project/anomaly detection system/src/pipeline/full_pipeline.py", line 91, in run_symbol
+    classified_results = self.classifier.classify_anomalies(
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/content/drive/MyDrive/project/anomaly detection system/src/classification/classifier.py", line 141, in classify_anomalies
+    vol_spike = self.classify_volatility_spike(features, asset_type)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/content/drive/MyDrive/project/anomaly detection system/src/classification/classifier.py", line 39, in classify_volatility_spike
+    threshold = self.thresholds[asset_type]['volatility_high']
+                ~~~~~~~~~~~~~~~^^^^^^^^^^^^
+KeyError: 'crypto'
+2025-12-08 12:15:16 - anomaly_detection - INFO - ================================================================================
+2025-12-08 12:15:16 - anomaly_detection - INFO - Running pipeline for ETH (crypto)
+2025-12-08 12:15:16 - anomaly_detection - INFO - ================================================================================
+2025-12-08 12:15:16 - anomaly_detection - INFO - Step 1: Loading features
+2025-12-08 12:15:16 - anomaly_detection - INFO - Loaded features for ETH: (8736, 48)
+2025-12-08 12:15:16 - anomaly_detection - INFO - Loaded features: (8736, 48)
+2025-12-08 12:15:16 - anomaly_detection - INFO - Step 2: Running anomaly detectors
+2025-12-08 12:15:16 - anomaly_detection - INFO -   - Isolation Forest
+2025-12-08 12:15:16 - anomaly_detection - INFO - Selected 21 features for Isolation Forest
+2025-12-08 12:15:16 - anomaly_detection - INFO - Isolation Forest model fitted
+2025-12-08 12:15:16 - anomaly_detection - INFO -   - Rolling MAD
+2025-12-08 12:15:16 - anomaly_detection - INFO - Running Rolling MAD detector
+2025-12-08 12:15:17 - anomaly_detection - INFO - MAD detector found 606 anomalies
+2025-12-08 12:15:17 - anomaly_detection - INFO -   - Bollinger Bands
+2025-12-08 12:15:17 - anomaly_detection - INFO - Running Bollinger detector
+2025-12-08 12:15:17 - anomaly_detection - INFO - Bollinger detector found 215 anomalies
+2025-12-08 12:15:17 - anomaly_detection - INFO -   - CUSUM
+2025-12-08 12:15:17 - anomaly_detection - INFO - Running CUSUM detector
+2025-12-08 12:15:17 - anomaly_detection - INFO - CUSUM detector found 0 change points
+2025-12-08 12:15:17 - anomaly_detection - INFO - Step 3: Fusing detector scores
+2025-12-08 12:15:17 - anomaly_detection - INFO - Composite score computed: 60 anomalies detected
+2025-12-08 12:15:17 - anomaly_detection - INFO - Step 4: Classifying anomalies
+2025-12-08 12:15:17 - anomaly_detection - INFO - Classifying anomalies for crypto
+2025-12-08 12:15:17 - anomaly_detection - ERROR - Error processing ETH: 'crypto'
+Traceback (most recent call last):
+  File "/content/drive/MyDrive/project/anomaly detection system/src/pipeline/full_pipeline.py", line 91, in run_symbol
+    classified_results = self.classifier.classify_anomalies(
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/content/drive/MyDrive/project/anomaly detection system/src/classification/classifier.py", line 141, in classify_anomalies
+    vol_spike = self.classify_volatility_spike(features, asset_type)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/content/drive/MyDrive/project/anomaly detection system/src/classification/classifier.py", line 39, in classify_volatility_spike
+    threshold = self.thresholds[asset_type]['volatility_high']
+                ~~~~~~~~~~~~~~~^^^^^^^^^^^^
+KeyError: 'crypto'
+2025-12-08 12:15:17 - anomaly_detection - INFO - ================================================================================
+2025-12-08 12:15:17 - anomaly_detection - INFO - Running pipeline for EURUSD (forex)
+2025-12-08 12:15:17 - anomaly_detection - INFO - ================================================================================
+2025-12-08 12:15:17 - anomaly_detection - INFO - Step 1: Loading features
+2025-12-08 12:15:17 - anomaly_detection - INFO - Loaded features for EURUSD: (8736, 48)
+2025-12-08 12:15:17 - anomaly_detection - INFO - Loaded features: (8736, 48)
+2025-12-08 12:15:17 - anomaly_detection - INFO - Step 2: Running anomaly detectors
+2025-12-08 12:15:17 - anomaly_detection - INFO -   - Isolation Forest
+2025-12-08 12:15:17 - anomaly_detection - INFO - Selected 21 features for Isolation Forest
+2025-12-08 12:15:17 - anomaly_detection - INFO - Isolation Forest model fitted
+2025-12-08 12:15:17 - anomaly_detection - INFO -   - Rolling MAD
+2025-12-08 12:15:17 - anomaly_detection - INFO - Running Rolling MAD detector
+2025-12-08 12:15:18 - anomaly_detection - INFO - MAD detector found 638 anomalies
+2025-12-08 12:15:18 - anomaly_detection - INFO -   - Bollinger Bands
+2025-12-08 12:15:18 - anomaly_detection - INFO - Running Bollinger detector
+2025-12-08 12:15:18 - anomaly_detection - INFO - Bollinger detector found 195 anomalies
+2025-12-08 12:15:18 - anomaly_detection - INFO -   - CUSUM
+2025-12-08 12:15:18 - anomaly_detection - INFO - Running CUSUM detector
+2025-12-08 12:15:18 - anomaly_detection - INFO - CUSUM detector found 0 change points
+2025-12-08 12:15:18 - anomaly_detection - INFO - Step 3: Fusing detector scores
+2025-12-08 12:15:18 - anomaly_detection - INFO - Composite score computed: 70 anomalies detected
+2025-12-08 12:15:18 - anomaly_detection - INFO - Step 4: Classifying anomalies
+2025-12-08 12:15:18 - anomaly_detection - INFO - Classifying anomalies for forex
+2025-12-08 12:15:18 - anomaly_detection - ERROR - Error processing EURUSD: 'forex'
+Traceback (most recent call last):
+  File "/content/drive/MyDrive/project/anomaly detection system/src/pipeline/full_pipeline.py", line 91, in run_symbol
+    classified_results = self.classifier.classify_anomalies(
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/content/drive/MyDrive/project/anomaly detection system/src/classification/classifier.py", line 141, in classify_anomalies
+    vol_spike = self.classify_volatility_spike(features, asset_type)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/content/drive/MyDrive/project/anomaly detection system/src/classification/classifier.py", line 39, in classify_volatility_spike
+    threshold = self.thresholds[asset_type]['volatility_high']
+                ~~~~~~~~~~~~~~~^^^^^^^^^^^^
+KeyError: 'forex'
+2025-12-08 12:15:26 - anomaly_detection - INFO - Loaded config: params.yaml
+2025-12-08 12:15:26 - anomaly_detection - INFO - Loaded config: symbols.yaml
+2025-12-08 12:15:26 - anomaly_detection - INFO - Loaded config: thresholds.yaml
+2025-12-08 12:15:26 - anomaly_detection - INFO - Loaded processed data for BTC: 8760 records
+2025-12-08 12:15:26 - anomaly_detection - INFO - Loaded processed data for ETH: 8760 records
+2025-12-08 12:15:26 - anomaly_detection - INFO - Loaded processed data for EURUSD: 8760 records
+2025-12-08 12:15:26 - anomaly_detection - INFO - Building features for BTC
+2025-12-08 12:15:26 - anomaly_detection - INFO - Loaded processed data for BTC: 8760 records
+2025-12-08 12:15:27 - anomaly_detection - INFO - Built 48 features, 8736 samples
+2025-12-08 12:15:28 - anomaly_detection - INFO - Saved features: data/features/BTC_features.csv
+2025-12-08 12:15:28 - anomaly_detection - INFO - Building features for ETH
+2025-12-08 12:15:28 - anomaly_detection - INFO - Loaded processed data for ETH: 8760 records
+2025-12-08 12:15:29 - anomaly_detection - INFO - Built 48 features, 8736 samples
+2025-12-08 12:15:30 - anomaly_detection - INFO - Saved features: data/features/ETH_features.csv
+2025-12-08 12:15:30 - anomaly_detection - INFO - Building features for EURUSD
+2025-12-08 12:15:30 - anomaly_detection - INFO - Loaded processed data for EURUSD: 8760 records
+2025-12-08 12:15:31 - anomaly_detection - INFO - Built 48 features, 8736 samples
+2025-12-08 12:15:31 - anomaly_detection - INFO - Saved features: data/features/EURUSD_features.csv
+2025-12-08 12:15:38 - anomaly_detection - INFO - Score fusion weights: {'isolation_forest': 0.4, 'rolling_mad': 0.25, 'bollinger': 0.2, 'cusum': 0.15}
+2025-12-08 12:15:38 - anomaly_detection - INFO - ================================================================================
+2025-12-08 12:15:38 - anomaly_detection - INFO - Running pipeline for BTC (crypto)
+2025-12-08 12:15:38 - anomaly_detection - INFO - ================================================================================
+2025-12-08 12:15:38 - anomaly_detection - INFO - Step 1: Loading features
+2025-12-08 12:15:38 - anomaly_detection - INFO - Loaded features for BTC: (8736, 48)
+2025-12-08 12:15:38 - anomaly_detection - INFO - Loaded features: (8736, 48)
+2025-12-08 12:15:38 - anomaly_detection - INFO - Step 2: Running anomaly detectors
+2025-12-08 12:15:38 - anomaly_detection - INFO -   - Isolation Forest
+2025-12-08 12:15:38 - anomaly_detection - INFO - Selected 21 features for Isolation Forest
+2025-12-08 12:15:39 - anomaly_detection - INFO - Isolation Forest model fitted
+2025-12-08 12:15:39 - anomaly_detection - INFO -   - Rolling MAD
+2025-12-08 12:15:39 - anomaly_detection - INFO - Running Rolling MAD detector
+2025-12-08 12:15:40 - anomaly_detection - INFO - MAD detector found 615 anomalies
+2025-12-08 12:15:40 - anomaly_detection - INFO -   - Bollinger Bands
+2025-12-08 12:15:40 - anomaly_detection - INFO - Running Bollinger detector
+2025-12-08 12:15:40 - anomaly_detection - INFO - Bollinger detector found 210 anomalies
+2025-12-08 12:15:40 - anomaly_detection - INFO -   - CUSUM
+2025-12-08 12:15:40 - anomaly_detection - INFO - Running CUSUM detector
+2025-12-08 12:15:40 - anomaly_detection - INFO - CUSUM detector found 0 change points
+2025-12-08 12:15:40 - anomaly_detection - INFO - Step 3: Fusing detector scores
+2025-12-08 12:15:40 - anomaly_detection - INFO - Composite score computed: 62 anomalies detected
+2025-12-08 12:15:40 - anomaly_detection - INFO - Step 4: Classifying anomalies
+2025-12-08 12:15:40 - anomaly_detection - INFO - Classifying anomalies for crypto
+2025-12-08 12:15:40 - anomaly_detection - ERROR - Error processing BTC: 'crypto'
+Traceback (most recent call last):
+  File "/content/drive/MyDrive/project/anomaly detection system/src/pipeline/full_pipeline.py", line 91, in run_symbol
+    classified_results = self.classifier.classify_anomalies(
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/content/drive/MyDrive/project/anomaly detection system/src/classification/classifier.py", line 141, in classify_anomalies
+    vol_spike = self.classify_volatility_spike(features, asset_type)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/content/drive/MyDrive/project/anomaly detection system/src/classification/classifier.py", line 39, in classify_volatility_spike
+    threshold = self.thresholds[asset_type]['volatility_high']
+                ~~~~~~~~~~~~~~~^^^^^^^^^^^^
+KeyError: 'crypto'
+2025-12-08 12:15:40 - anomaly_detection - INFO - ================================================================================
+2025-12-08 12:15:40 - anomaly_detection - INFO - Running pipeline for ETH (crypto)
+2025-12-08 12:15:40 - anomaly_detection - INFO - ================================================================================
+2025-12-08 12:15:40 - anomaly_detection - INFO - Step 1: Loading features
+2025-12-08 12:15:40 - anomaly_detection - INFO - Loaded features for ETH: (8736, 48)
+2025-12-08 12:15:40 - anomaly_detection - INFO - Loaded features: (8736, 48)
+2025-12-08 12:15:40 - anomaly_detection - INFO - Step 2: Running anomaly detectors
+2025-12-08 12:15:40 - anomaly_detection - INFO -   - Isolation Forest
+2025-12-08 12:15:40 - anomaly_detection - INFO - Selected 21 features for Isolation Forest
+2025-12-08 12:15:40 - anomaly_detection - INFO - Isolation Forest model fitted
+2025-12-08 12:15:41 - anomaly_detection - INFO -   - Rolling MAD
+2025-12-08 12:15:41 - anomaly_detection - INFO - Running Rolling MAD detector
+2025-12-08 12:15:41 - anomaly_detection - INFO - MAD detector found 606 anomalies
+2025-12-08 12:15:41 - anomaly_detection - INFO -   - Bollinger Bands
+2025-12-08 12:15:41 - anomaly_detection - INFO - Running Bollinger detector
+2025-12-08 12:15:41 - anomaly_detection - INFO - Bollinger detector found 215 anomalies
+2025-12-08 12:15:41 - anomaly_detection - INFO -   - CUSUM
+2025-12-08 12:15:41 - anomaly_detection - INFO - Running CUSUM detector
+2025-12-08 12:15:41 - anomaly_detection - INFO - CUSUM detector found 0 change points
+2025-12-08 12:15:41 - anomaly_detection - INFO - Step 3: Fusing detector scores
+2025-12-08 12:15:41 - anomaly_detection - INFO - Composite score computed: 60 anomalies detected
+2025-12-08 12:15:41 - anomaly_detection - INFO - Step 4: Classifying anomalies
+2025-12-08 12:15:41 - anomaly_detection - INFO - Classifying anomalies for crypto
+2025-12-08 12:15:41 - anomaly_detection - ERROR - Error processing ETH: 'crypto'
+Traceback (most recent call last):
+  File "/content/drive/MyDrive/project/anomaly detection system/src/pipeline/full_pipeline.py", line 91, in run_symbol
+    classified_results = self.classifier.classify_anomalies(
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/content/drive/MyDrive/project/anomaly detection system/src/classification/classifier.py", line 141, in classify_anomalies
+    vol_spike = self.classify_volatility_spike(features, asset_type)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/content/drive/MyDrive/project/anomaly detection system/src/classification/classifier.py", line 39, in classify_volatility_spike
+    threshold = self.thresholds[asset_type]['volatility_high']
+                ~~~~~~~~~~~~~~~^^^^^^^^^^^^
+KeyError: 'crypto'
+2025-12-08 12:15:41 - anomaly_detection - INFO - ================================================================================
+2025-12-08 12:15:41 - anomaly_detection - INFO - Running pipeline for EURUSD (forex)
+2025-12-08 12:15:41 - anomaly_detection - INFO - ================================================================================
+2025-12-08 12:15:41 - anomaly_detection - INFO - Step 1: Loading features
+2025-12-08 12:15:41 - anomaly_detection - INFO - Loaded features for EURUSD: (8736, 48)
+2025-12-08 12:15:41 - anomaly_detection - INFO - Loaded features: (8736, 48)
+2025-12-08 12:15:41 - anomaly_detection - INFO - Step 2: Running anomaly detectors
+2025-12-08 12:15:41 - anomaly_detection - INFO -   - Isolation Forest
+2025-12-08 12:15:41 - anomaly_detection - INFO - Selected 21 features for Isolation Forest
+2025-12-08 12:15:42 - anomaly_detection - INFO - Isolation Forest model fitted
+2025-12-08 12:15:42 - anomaly_detection - INFO -   - Rolling MAD
+2025-12-08 12:15:42 - anomaly_detection - INFO - Running Rolling MAD detector
+2025-12-08 12:15:42 - anomaly_detection - INFO - MAD detector found 638 anomalies
+2025-12-08 12:15:42 - anomaly_detection - INFO -   - Bollinger Bands
+2025-12-08 12:15:42 - anomaly_detection - INFO - Running Bollinger detector
+2025-12-08 12:15:42 - anomaly_detection - INFO - Bollinger detector found 195 anomalies
+2025-12-08 12:15:42 - anomaly_detection - INFO -   - CUSUM
+2025-12-08 12:15:42 - anomaly_detection - INFO - Running CUSUM detector
+2025-12-08 12:15:42 - anomaly_detection - INFO - CUSUM detector found 0 change points
+2025-12-08 12:15:42 - anomaly_detection - INFO - Step 3: Fusing detector scores
+2025-12-08 12:15:42 - anomaly_detection - INFO - Composite score computed: 70 anomalies detected
+2025-12-08 12:15:42 - anomaly_detection - INFO - Step 4: Classifying anomalies
+2025-12-08 12:15:42 - anomaly_detection - INFO - Classifying anomalies for forex
+2025-12-08 12:15:42 - anomaly_detection - ERROR - Error processing EURUSD: 'forex'
+Traceback (most recent call last):
+  File "/content/drive/MyDrive/project/anomaly detection system/src/pipeline/full_pipeline.py", line 91, in run_symbol
+    classified_results = self.classifier.classify_anomalies(
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/content/drive/MyDrive/project/anomaly detection system/src/classification/classifier.py", line 141, in classify_anomalies
+    vol_spike = self.classify_volatility_spike(features, asset_type)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/content/drive/MyDrive/project/anomaly detection system/src/classification/classifier.py", line 39, in classify_volatility_spike
+    threshold = self.thresholds[asset_type]['volatility_high']
+                ~~~~~~~~~~~~~~~^^^^^^^^^^^^
+KeyError: 'forex'
+2025-12-08 19:02:20 - anomaly_detection - INFO - Loaded config: params.yaml
+2025-12-08 19:02:21 - anomaly_detection - INFO - Loaded config: symbols.yaml
+2025-12-08 19:02:21 - anomaly_detection - INFO - Loaded config: thresholds.yaml
+2025-12-08 19:03:33 - anomaly_detection - INFO - Processing ETH
+2025-12-08 19:03:33 - anomaly_detection - INFO - Cleaned data: 8760 records
+2025-12-08 19:03:34 - anomaly_detection - INFO - Saved processed data: data/processed/ETH_processed.csv
+2025-12-08 19:03:34 - anomaly_detection - INFO - Processing EURUSD
+2025-12-08 19:03:34 - anomaly_detection - INFO - Cleaned data: 8760 records
+2025-12-08 19:03:35 - anomaly_detection - INFO - Saved processed data: data/processed/EURUSD_processed.csv
+2025-12-08 19:03:35 - anomaly_detection - INFO - Processing BTC
+2025-12-08 19:03:35 - anomaly_detection - INFO - Cleaned data: 8760 records
+2025-12-08 19:03:35 - anomaly_detection - INFO - Saved processed data: data/processed/BTC_processed.csv
+2025-12-08 19:03:35 - anomaly_detection - INFO - Processed 3 symbols
+2025-12-08 19:03:47 - anomaly_detection - INFO - Loaded config: params.yaml
+2025-12-08 19:03:47 - anomaly_detection - INFO - Loaded config: symbols.yaml
+2025-12-08 19:03:47 - anomaly_detection - INFO - Loaded config: thresholds.yaml
+2025-12-08 19:03:47 - anomaly_detection - INFO - Loaded processed data for EURUSD: 8760 records
+2025-12-08 19:03:47 - anomaly_detection - INFO - Loaded processed data for BTC: 8760 records
+2025-12-08 19:03:47 - anomaly_detection - INFO - Loaded processed data for ETH: 8760 records
+2025-12-08 19:03:47 - anomaly_detection - INFO - Building features for EURUSD
+2025-12-08 19:03:47 - anomaly_detection - INFO - Loaded processed data for EURUSD: 8760 records
+2025-12-08 19:03:48 - anomaly_detection - INFO - Built 48 features, 8736 samples
+2025-12-08 19:03:49 - anomaly_detection - INFO - Saved features: data/features/EURUSD_features.csv
+2025-12-08 19:03:49 - anomaly_detection - INFO - Building features for BTC
+2025-12-08 19:03:49 - anomaly_detection - INFO - Loaded processed data for BTC: 8760 records
+2025-12-08 19:03:50 - anomaly_detection - INFO - Built 48 features, 8736 samples
+2025-12-08 19:03:52 - anomaly_detection - INFO - Saved features: data/features/BTC_features.csv
+2025-12-08 19:03:52 - anomaly_detection - INFO - Building features for ETH
+2025-12-08 19:03:52 - anomaly_detection - INFO - Loaded processed data for ETH: 8760 records
+2025-12-08 19:03:53 - anomaly_detection - INFO - Built 48 features, 8736 samples
+2025-12-08 19:03:54 - anomaly_detection - INFO - Saved features: data/features/ETH_features.csv
+2025-12-08 19:05:08 - anomaly_detection - INFO - Score fusion weights: {'isolation_forest': 0.4, 'rolling_mad': 0.25, 'bollinger': 0.2, 'cusum': 0.15}
+2025-12-08 19:05:08 - anomaly_detection - INFO - ================================================================================
+2025-12-08 19:05:08 - anomaly_detection - INFO - Running pipeline for BTC (crypto)
+2025-12-08 19:05:08 - anomaly_detection - INFO - ================================================================================
+2025-12-08 19:05:08 - anomaly_detection - INFO - Step 1: Loading features
+2025-12-08 19:05:08 - anomaly_detection - INFO - Loaded features for BTC: (8736, 48)
+2025-12-08 19:05:08 - anomaly_detection - INFO - Loaded features: (8736, 48)
+2025-12-08 19:05:08 - anomaly_detection - INFO - Step 2: Running anomaly detectors
+2025-12-08 19:05:08 - anomaly_detection - INFO -   - Isolation Forest
+2025-12-08 19:05:08 - anomaly_detection - INFO - Selected 21 features for Isolation Forest
+2025-12-08 19:05:09 - anomaly_detection - INFO - Isolation Forest model fitted
+2025-12-08 19:05:09 - anomaly_detection - INFO -   - Rolling MAD
+2025-12-08 19:05:09 - anomaly_detection - INFO - Running Rolling MAD detector
+2025-12-08 19:05:09 - anomaly_detection - INFO - MAD detector found 615 anomalies
+2025-12-08 19:05:09 - anomaly_detection - INFO -   - Bollinger Bands
+2025-12-08 19:05:09 - anomaly_detection - INFO - Running Bollinger detector
+2025-12-08 19:05:09 - anomaly_detection - INFO - Bollinger detector found 210 anomalies
+2025-12-08 19:05:09 - anomaly_detection - INFO -   - CUSUM
+2025-12-08 19:05:09 - anomaly_detection - INFO - Running CUSUM detector
+2025-12-08 19:05:09 - anomaly_detection - INFO - CUSUM detector found 0 change points
+2025-12-08 19:05:09 - anomaly_detection - INFO - Step 3: Fusing detector scores
+2025-12-08 19:05:09 - anomaly_detection - INFO - Composite score computed: 62 anomalies detected
+2025-12-08 19:05:09 - anomaly_detection - INFO - Step 4: Classifying anomalies
+2025-12-08 19:05:09 - anomaly_detection - INFO - Classifying anomalies for crypto
+2025-12-08 19:05:09 - anomaly_detection - ERROR - Error processing BTC: 'crypto'
+Traceback (most recent call last):
+  File "/content/drive/MyDrive/project/anomaly detection system/src/pipeline/full_pipeline.py", line 91, in run_symbol
+    classified_results = self.classifier.classify_anomalies(
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/content/drive/MyDrive/project/anomaly detection system/src/classification/classifier.py", line 141, in classify_anomalies
+    vol_spike = self.classify_volatility_spike(features, asset_type)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/content/drive/MyDrive/project/anomaly detection system/src/classification/classifier.py", line 39, in classify_volatility_spike
+    threshold = self.thresholds[asset_type]['volatility_high']
+                ~~~~~~~~~~~~~~~^^^^^^^^^^^^
+KeyError: 'crypto'
+2025-12-08 19:05:10 - anomaly_detection - INFO - ================================================================================
+2025-12-08 19:05:10 - anomaly_detection - INFO - Running pipeline for ETH (crypto)
+2025-12-08 19:05:10 - anomaly_detection - INFO - ================================================================================
+2025-12-08 19:05:10 - anomaly_detection - INFO - Step 1: Loading features
+2025-12-08 19:05:10 - anomaly_detection - INFO - Loaded features for ETH: (8736, 48)
+2025-12-08 19:05:10 - anomaly_detection - INFO - Loaded features: (8736, 48)
+2025-12-08 19:05:10 - anomaly_detection - INFO - Step 2: Running anomaly detectors
+2025-12-08 19:05:10 - anomaly_detection - INFO -   - Isolation Forest
+2025-12-08 19:05:10 - anomaly_detection - INFO - Selected 21 features for Isolation Forest
+2025-12-08 19:05:11 - anomaly_detection - INFO - Isolation Forest model fitted
+2025-12-08 19:05:11 - anomaly_detection - INFO -   - Rolling MAD
+2025-12-08 19:05:11 - anomaly_detection - INFO - Running Rolling MAD detector
+2025-12-08 19:05:12 - anomaly_detection - INFO - MAD detector found 606 anomalies
+2025-12-08 19:05:12 - anomaly_detection - INFO -   - Bollinger Bands
+2025-12-08 19:05:12 - anomaly_detection - INFO - Running Bollinger detector
+2025-12-08 19:05:12 - anomaly_detection - INFO - Bollinger detector found 215 anomalies
+2025-12-08 19:05:12 - anomaly_detection - INFO -   - CUSUM
+2025-12-08 19:05:12 - anomaly_detection - INFO - Running CUSUM detector
+2025-12-08 19:05:12 - anomaly_detection - INFO - CUSUM detector found 0 change points
+2025-12-08 19:05:12 - anomaly_detection - INFO - Step 3: Fusing detector scores
+2025-12-08 19:05:12 - anomaly_detection - INFO - Composite score computed: 60 anomalies detected
+2025-12-08 19:05:12 - anomaly_detection - INFO - Step 4: Classifying anomalies
+2025-12-08 19:05:12 - anomaly_detection - INFO - Classifying anomalies for crypto
+2025-12-08 19:05:12 - anomaly_detection - ERROR - Error processing ETH: 'crypto'
+Traceback (most recent call last):
+  File "/content/drive/MyDrive/project/anomaly detection system/src/pipeline/full_pipeline.py", line 91, in run_symbol
+    classified_results = self.classifier.classify_anomalies(
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/content/drive/MyDrive/project/anomaly detection system/src/classification/classifier.py", line 141, in classify_anomalies
+    vol_spike = self.classify_volatility_spike(features, asset_type)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/content/drive/MyDrive/project/anomaly detection system/src/classification/classifier.py", line 39, in classify_volatility_spike
+    threshold = self.thresholds[asset_type]['volatility_high']
+                ~~~~~~~~~~~~~~~^^^^^^^^^^^^
+KeyError: 'crypto'
+2025-12-08 19:05:12 - anomaly_detection - INFO - ================================================================================
+2025-12-08 19:05:12 - anomaly_detection - INFO - Running pipeline for EURUSD (forex)
+2025-12-08 19:05:12 - anomaly_detection - INFO - ================================================================================
+2025-12-08 19:05:12 - anomaly_detection - INFO - Step 1: Loading features
+2025-12-08 19:05:12 - anomaly_detection - INFO - Loaded features for EURUSD: (8736, 48)
+2025-12-08 19:05:12 - anomaly_detection - INFO - Loaded features: (8736, 48)
+2025-12-08 19:05:12 - anomaly_detection - INFO - Step 2: Running anomaly detectors
+2025-12-08 19:05:12 - anomaly_detection - INFO -   - Isolation Forest
+2025-12-08 19:05:12 - anomaly_detection - INFO - Selected 21 features for Isolation Forest
+2025-12-08 19:05:13 - anomaly_detection - INFO - Isolation Forest model fitted
+2025-12-08 19:05:13 - anomaly_detection - INFO -   - Rolling MAD
+2025-12-08 19:05:13 - anomaly_detection - INFO - Running Rolling MAD detector
+2025-12-08 19:05:14 - anomaly_detection - INFO - MAD detector found 638 anomalies
+2025-12-08 19:05:14 - anomaly_detection - INFO -   - Bollinger Bands
+2025-12-08 19:05:14 - anomaly_detection - INFO - Running Bollinger detector
+2025-12-08 19:05:14 - anomaly_detection - INFO - Bollinger detector found 195 anomalies
+2025-12-08 19:05:14 - anomaly_detection - INFO -   - CUSUM
+2025-12-08 19:05:14 - anomaly_detection - INFO - Running CUSUM detector
+2025-12-08 19:05:14 - anomaly_detection - INFO - CUSUM detector found 0 change points
+2025-12-08 19:05:14 - anomaly_detection - INFO - Step 3: Fusing detector scores
+2025-12-08 19:05:14 - anomaly_detection - INFO - Composite score computed: 70 anomalies detected
+2025-12-08 19:05:14 - anomaly_detection - INFO - Step 4: Classifying anomalies
+2025-12-08 19:05:14 - anomaly_detection - INFO - Classifying anomalies for forex
+2025-12-08 19:05:14 - anomaly_detection - ERROR - Error processing EURUSD: 'forex'
+Traceback (most recent call last):
+  File "/content/drive/MyDrive/project/anomaly detection system/src/pipeline/full_pipeline.py", line 91, in run_symbol
+    classified_results = self.classifier.classify_anomalies(
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/content/drive/MyDrive/project/anomaly detection system/src/classification/classifier.py", line 141, in classify_anomalies
+    vol_spike = self.classify_volatility_spike(features, asset_type)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/content/drive/MyDrive/project/anomaly detection system/src/classification/classifier.py", line 39, in classify_volatility_spike
+    threshold = self.thresholds[asset_type]['volatility_high']
+                ~~~~~~~~~~~~~~~^^^^^^^^^^^^
+KeyError: 'forex'
+2025-12-08 23:32:25 - anomaly_detection - INFO - Loaded config: params.yaml
+2025-12-08 23:32:25 - anomaly_detection - INFO - Loaded config: symbols.yaml
+2025-12-08 23:32:25 - anomaly_detection - INFO - Loaded config: thresholds.yaml
+2025-12-08 23:33:20 - anomaly_detection - INFO - Processing ETH
+2025-12-08 23:33:20 - anomaly_detection - INFO - Cleaned data: 8760 records
+2025-12-08 23:33:20 - anomaly_detection - INFO - Saved processed data: data/processed/ETH_processed.csv
+2025-12-08 23:33:20 - anomaly_detection - INFO - Processing EURUSD
+2025-12-08 23:33:21 - anomaly_detection - INFO - Cleaned data: 8760 records
+2025-12-08 23:33:21 - anomaly_detection - INFO - Saved processed data: data/processed/EURUSD_processed.csv
+2025-12-08 23:33:21 - anomaly_detection - INFO - Processing BTC
+2025-12-08 23:33:21 - anomaly_detection - INFO - Cleaned data: 8760 records
+2025-12-08 23:33:22 - anomaly_detection - INFO - Saved processed data: data/processed/BTC_processed.csv
+2025-12-08 23:33:22 - anomaly_detection - INFO - Processed 3 symbols
+2025-12-08 23:33:27 - anomaly_detection - INFO - Loaded config: params.yaml
+2025-12-08 23:33:27 - anomaly_detection - INFO - Loaded config: symbols.yaml
+2025-12-08 23:33:27 - anomaly_detection - INFO - Loaded config: thresholds.yaml
+2025-12-08 23:33:27 - anomaly_detection - INFO - Loaded processed data for ETH: 8760 records
+2025-12-08 23:33:27 - anomaly_detection - INFO - Loaded processed data for EURUSD: 8760 records
+2025-12-08 23:33:27 - anomaly_detection - INFO - Loaded processed data for BTC: 8760 records
+2025-12-08 23:33:27 - anomaly_detection - INFO - Building features for ETH
+2025-12-08 23:33:27 - anomaly_detection - INFO - Loaded processed data for ETH: 8760 records
+2025-12-08 23:33:28 - anomaly_detection - INFO - Built 48 features, 8736 samples
+2025-12-08 23:33:30 - anomaly_detection - INFO - Saved features: data/features/ETH_features.csv
+2025-12-08 23:33:30 - anomaly_detection - INFO - Building features for EURUSD
+2025-12-08 23:33:30 - anomaly_detection - INFO - Loaded processed data for EURUSD: 8760 records
+2025-12-08 23:33:31 - anomaly_detection - INFO - Built 48 features, 8736 samples
+2025-12-08 23:33:32 - anomaly_detection - INFO - Saved features: data/features/EURUSD_features.csv
+2025-12-08 23:33:32 - anomaly_detection - INFO - Building features for BTC
+2025-12-08 23:33:32 - anomaly_detection - INFO - Loaded processed data for BTC: 8760 records
+2025-12-08 23:33:33 - anomaly_detection - INFO - Built 48 features, 8736 samples
+2025-12-08 23:33:35 - anomaly_detection - INFO - Saved features: data/features/BTC_features.csv
+2025-12-08 23:34:55 - anomaly_detection - INFO - Score fusion weights: {'isolation_forest': 0.4, 'rolling_mad': 0.25, 'bollinger': 0.2, 'cusum': 0.15}
+2025-12-08 23:34:55 - anomaly_detection - INFO - ================================================================================
+2025-12-08 23:34:55 - anomaly_detection - INFO - Running pipeline for BTC (crypto)
+2025-12-08 23:34:55 - anomaly_detection - INFO - ================================================================================
+2025-12-08 23:34:55 - anomaly_detection - INFO - Step 1: Loading features
+2025-12-08 23:34:56 - anomaly_detection - INFO - Loaded features for BTC: (8736, 48)
+2025-12-08 23:34:56 - anomaly_detection - INFO - Loaded features: (8736, 48)
+2025-12-08 23:34:56 - anomaly_detection - INFO - Step 2: Running anomaly detectors
+2025-12-08 23:34:56 - anomaly_detection - INFO -   - Isolation Forest
+2025-12-08 23:34:56 - anomaly_detection - INFO - Selected 21 features for Isolation Forest
+2025-12-08 23:34:56 - anomaly_detection - INFO - Isolation Forest model fitted
+2025-12-08 23:34:56 - anomaly_detection - INFO -   - Rolling MAD
+2025-12-08 23:34:56 - anomaly_detection - INFO - Running Rolling MAD detector
+2025-12-08 23:34:57 - anomaly_detection - INFO - MAD detector found 615 anomalies
+2025-12-08 23:34:57 - anomaly_detection - INFO -   - Bollinger Bands
+2025-12-08 23:34:57 - anomaly_detection - INFO - Running Bollinger detector
+2025-12-08 23:34:57 - anomaly_detection - INFO - Bollinger detector found 210 anomalies
+2025-12-08 23:34:57 - anomaly_detection - INFO -   - CUSUM
+2025-12-08 23:34:57 - anomaly_detection - INFO - Running CUSUM detector
+2025-12-08 23:34:57 - anomaly_detection - INFO - CUSUM detector found 0 change points
+2025-12-08 23:34:57 - anomaly_detection - INFO - Step 3: Fusing detector scores
+2025-12-08 23:34:57 - anomaly_detection - INFO - Composite score computed: 62 anomalies detected
+2025-12-08 23:34:57 - anomaly_detection - INFO - Step 4: Classifying anomalies
+2025-12-08 23:34:57 - anomaly_detection - INFO - Classifying anomalies for crypto
+2025-12-08 23:34:57 - anomaly_detection - ERROR - Error processing BTC: 'crypto'
+Traceback (most recent call last):
+  File "/content/drive/MyDrive/project/anomaly detection system/src/pipeline/full_pipeline.py", line 91, in run_symbol
+    classified_results = self.classifier.classify_anomalies(
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/content/drive/MyDrive/project/anomaly detection system/src/classification/classifier.py", line 141, in classify_anomalies
+    vol_spike = self.classify_volatility_spike(features, asset_type)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/content/drive/MyDrive/project/anomaly detection system/src/classification/classifier.py", line 39, in classify_volatility_spike
+    threshold = self.thresholds[asset_type]['volatility_high']
+                ~~~~~~~~~~~~~~~^^^^^^^^^^^^
+KeyError: 'crypto'
+2025-12-08 23:34:58 - anomaly_detection - INFO - ================================================================================
+2025-12-08 23:34:58 - anomaly_detection - INFO - Running pipeline for ETH (crypto)
+2025-12-08 23:34:58 - anomaly_detection - INFO - ================================================================================
+2025-12-08 23:34:58 - anomaly_detection - INFO - Step 1: Loading features
+2025-12-08 23:34:58 - anomaly_detection - INFO - Loaded features for ETH: (8736, 48)
+2025-12-08 23:34:58 - anomaly_detection - INFO - Loaded features: (8736, 48)
+2025-12-08 23:34:58 - anomaly_detection - INFO - Step 2: Running anomaly detectors
+2025-12-08 23:34:58 - anomaly_detection - INFO -   - Isolation Forest
+2025-12-08 23:34:58 - anomaly_detection - INFO - Selected 21 features for Isolation Forest
+2025-12-08 23:34:58 - anomaly_detection - INFO - Isolation Forest model fitted
+2025-12-08 23:34:59 - anomaly_detection - INFO -   - Rolling MAD
+2025-12-08 23:34:59 - anomaly_detection - INFO - Running Rolling MAD detector
+2025-12-08 23:34:59 - anomaly_detection - INFO - MAD detector found 606 anomalies
+2025-12-08 23:34:59 - anomaly_detection - INFO -   - Bollinger Bands
+2025-12-08 23:34:59 - anomaly_detection - INFO - Running Bollinger detector
+2025-12-08 23:34:59 - anomaly_detection - INFO - Bollinger detector found 215 anomalies
+2025-12-08 23:34:59 - anomaly_detection - INFO -   - CUSUM
+2025-12-08 23:34:59 - anomaly_detection - INFO - Running CUSUM detector
+2025-12-08 23:34:59 - anomaly_detection - INFO - CUSUM detector found 0 change points
+2025-12-08 23:34:59 - anomaly_detection - INFO - Step 3: Fusing detector scores
+2025-12-08 23:34:59 - anomaly_detection - INFO - Composite score computed: 60 anomalies detected
+2025-12-08 23:34:59 - anomaly_detection - INFO - Step 4: Classifying anomalies
+2025-12-08 23:34:59 - anomaly_detection - INFO - Classifying anomalies for crypto
+2025-12-08 23:34:59 - anomaly_detection - ERROR - Error processing ETH: 'crypto'
+Traceback (most recent call last):
+  File "/content/drive/MyDrive/project/anomaly detection system/src/pipeline/full_pipeline.py", line 91, in run_symbol
+    classified_results = self.classifier.classify_anomalies(
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/content/drive/MyDrive/project/anomaly detection system/src/classification/classifier.py", line 141, in classify_anomalies
+    vol_spike = self.classify_volatility_spike(features, asset_type)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/content/drive/MyDrive/project/anomaly detection system/src/classification/classifier.py", line 39, in classify_volatility_spike
+    threshold = self.thresholds[asset_type]['volatility_high']
+                ~~~~~~~~~~~~~~~^^^^^^^^^^^^
+KeyError: 'crypto'
+2025-12-08 23:34:59 - anomaly_detection - INFO - ================================================================================
+2025-12-08 23:34:59 - anomaly_detection - INFO - Running pipeline for EURUSD (forex)
+2025-12-08 23:34:59 - anomaly_detection - INFO - ================================================================================
+2025-12-08 23:34:59 - anomaly_detection - INFO - Step 1: Loading features
+2025-12-08 23:34:59 - anomaly_detection - INFO - Loaded features for EURUSD: (8736, 48)
+2025-12-08 23:34:59 - anomaly_detection - INFO - Loaded features: (8736, 48)
+2025-12-08 23:34:59 - anomaly_detection - INFO - Step 2: Running anomaly detectors
+2025-12-08 23:34:59 - anomaly_detection - INFO -   - Isolation Forest
+2025-12-08 23:34:59 - anomaly_detection - INFO - Selected 21 features for Isolation Forest
+2025-12-08 23:35:00 - anomaly_detection - INFO - Isolation Forest model fitted
+2025-12-08 23:35:00 - anomaly_detection - INFO -   - Rolling MAD
+2025-12-08 23:35:00 - anomaly_detection - INFO - Running Rolling MAD detector
+2025-12-08 23:35:00 - anomaly_detection - INFO - MAD detector found 638 anomalies
+2025-12-08 23:35:00 - anomaly_detection - INFO -   - Bollinger Bands
+2025-12-08 23:35:00 - anomaly_detection - INFO - Running Bollinger detector
+2025-12-08 23:35:00 - anomaly_detection - INFO - Bollinger detector found 195 anomalies
+2025-12-08 23:35:00 - anomaly_detection - INFO -   - CUSUM
+2025-12-08 23:35:00 - anomaly_detection - INFO - Running CUSUM detector
+2025-12-08 23:35:00 - anomaly_detection - INFO - CUSUM detector found 0 change points
+2025-12-08 23:35:00 - anomaly_detection - INFO - Step 3: Fusing detector scores
+2025-12-08 23:35:00 - anomaly_detection - INFO - Composite score computed: 70 anomalies detected
+2025-12-08 23:35:00 - anomaly_detection - INFO - Step 4: Classifying anomalies
+2025-12-08 23:35:00 - anomaly_detection - INFO - Classifying anomalies for forex
+2025-12-08 23:35:00 - anomaly_detection - ERROR - Error processing EURUSD: 'forex'
+Traceback (most recent call last):
+  File "/content/drive/MyDrive/project/anomaly detection system/src/pipeline/full_pipeline.py", line 91, in run_symbol
+    classified_results = self.classifier.classify_anomalies(
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/content/drive/MyDrive/project/anomaly detection system/src/classification/classifier.py", line 141, in classify_anomalies
+    vol_spike = self.classify_volatility_spike(features, asset_type)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/content/drive/MyDrive/project/anomaly detection system/src/classification/classifier.py", line 39, in classify_volatility_spike
+    threshold = self.thresholds[asset_type]['volatility_high']
+                ~~~~~~~~~~~~~~~^^^^^^^^^^^^
+KeyError: 'forex'
+2025-12-09 12:50:44 - anomaly_detection - INFO - Loaded config: params.yaml
+2025-12-09 12:50:44 - anomaly_detection - INFO - Loaded config: symbols.yaml
+2025-12-09 12:50:44 - anomaly_detection - INFO - Loaded config: thresholds.yaml
+2025-12-09 12:50:56 - anomaly_detection - INFO - Processing BTC
+2025-12-09 12:50:56 - anomaly_detection - INFO - Cleaned data: 8760 records
+2025-12-09 12:50:57 - anomaly_detection - INFO - Saved processed data: data/processed/BTC_processed.csv
+2025-12-09 12:51:07 - anomaly_detection - INFO - Building features for BTC
+2025-12-09 12:51:08 - anomaly_detection - INFO - Loaded processed data for BTC: 8760 records
+2025-12-09 12:51:09 - anomaly_detection - INFO - Built 48 features, 8736 samples
+2025-12-09 12:51:10 - anomaly_detection - INFO - Saved features: data/features/BTC_features.csv
+2025-12-09 12:51:20 - anomaly_detection - INFO - Selected 21 features for Isolation Forest
+2025-12-09 12:51:21 - anomaly_detection - INFO - Isolation Forest model fitted
+2025-12-09 12:51:21 - anomaly_detection - INFO - Running Rolling MAD detector
+2025-12-09 12:51:22 - anomaly_detection - INFO - MAD detector found 615 anomalies
+2025-12-09 12:51:22 - anomaly_detection - INFO - Running Bollinger detector
+2025-12-09 12:51:22 - anomaly_detection - INFO - Bollinger detector found 210 anomalies
+2025-12-09 12:51:22 - anomaly_detection - INFO - Running CUSUM detector
+2025-12-09 12:51:22 - anomaly_detection - INFO - CUSUM detector found 0 change points
+2025-12-09 12:51:32 - anomaly_detection - INFO - Score fusion weights: {'isolation_forest': 0.4, 'rolling_mad': 0.25, 'bollinger': 0.2, 'cusum': 0.15}
+2025-12-09 12:51:32 - anomaly_detection - INFO - Composite score computed: 79 anomalies detected
+2025-12-09 12:51:56 - anomaly_detection - INFO - Generating all plots for BTC
+2025-12-09 12:52:16 - anomaly_detection - INFO - Saved timeline plot: reports/plots/BTC_timeline.png
+2025-12-09 12:52:18 - anomaly_detection - INFO - Saved heatmap: reports/plots/BTC_heatmap.png
+2025-12-09 12:52:39 - anomaly_detection - INFO - Saved comprehensive plot: reports/plots/BTC_comprehensive.png
+2025-12-09 12:52:41 - anomaly_detection - INFO - Saved detector comparison: reports/plots/BTC_detector_comparison.png
+2025-12-09 12:52:41 - anomaly_detection - INFO - All plots generated for BTC
+2025-12-09 17:58:49 - anomaly_detection - INFO - Loaded config: params.yaml
+2025-12-09 17:58:49 - anomaly_detection - INFO - Loaded config: symbols.yaml
+2025-12-09 17:58:49 - anomaly_detection - INFO - Loaded config: thresholds.yaml
+2025-12-09 17:58:49 - anomaly_detection - INFO - Processing BTC
+2025-12-09 17:58:49 - anomaly_detection - INFO - Cleaned data: 8760 records
+2025-12-09 17:58:50 - anomaly_detection - INFO - Saved processed data: data/processed/BTC_processed.csv
+2025-12-09 17:58:50 - anomaly_detection - INFO - Building features for BTC
+2025-12-09 17:58:50 - anomaly_detection - INFO - Loaded processed data for BTC: 8760 records
+2025-12-09 17:58:51 - anomaly_detection - INFO - Built 48 features, 8736 samples
+2025-12-09 17:58:52 - anomaly_detection - INFO - Saved features: data/features/BTC_features.csv
+2025-12-09 17:58:53 - anomaly_detection - INFO - Selected 21 features for Isolation Forest
+2025-12-09 17:58:53 - anomaly_detection - INFO - Isolation Forest model fitted
+2025-12-09 17:58:53 - anomaly_detection - INFO - Running Rolling MAD detector
+2025-12-09 17:58:54 - anomaly_detection - INFO - MAD detector found 615 anomalies
+2025-12-09 17:58:54 - anomaly_detection - INFO - Running Bollinger detector
+2025-12-09 17:58:54 - anomaly_detection - INFO - Bollinger detector found 210 anomalies
+2025-12-09 17:58:54 - anomaly_detection - INFO - Running CUSUM detector
+2025-12-09 17:58:54 - anomaly_detection - INFO - CUSUM detector found 0 change points
+2025-12-09 17:58:58 - anomaly_detection - INFO - Score fusion weights: {'isolation_forest': 0.4, 'rolling_mad': 0.25, 'bollinger': 0.2, 'cusum': 0.15}
+2025-12-09 17:58:58 - anomaly_detection - INFO - Composite score computed: 79 anomalies detected
+2025-12-09 17:59:03 - anomaly_detection - INFO - Generating all plots for BTC
+2025-12-09 17:59:21 - anomaly_detection - INFO - Saved timeline plot: reports/plots/BTC_timeline.png
+2025-12-09 17:59:23 - anomaly_detection - INFO - Saved heatmap: reports/plots/BTC_heatmap.png
+2025-12-09 17:59:41 - anomaly_detection - INFO - Saved comprehensive plot: reports/plots/BTC_comprehensive.png
+2025-12-09 17:59:43 - anomaly_detection - INFO - Saved detector comparison: reports/plots/BTC_detector_comparison.png
+2025-12-09 17:59:43 - anomaly_detection - INFO - All plots generated for BTC
+2025-12-09 22:14:09 - anomaly_detection - INFO - Loaded config: params.yaml
+2025-12-09 22:14:09 - anomaly_detection - INFO - Loaded config: symbols.yaml
+2025-12-09 22:14:09 - anomaly_detection - INFO - Loaded config: thresholds.yaml
+2025-12-09 22:14:09 - anomaly_detection - INFO - Processing BTC
+2025-12-09 22:14:09 - anomaly_detection - INFO - Cleaned data: 8760 records
+2025-12-09 22:14:11 - anomaly_detection - INFO - Saved processed data: data/processed/BTC_processed.csv
+2025-12-09 22:14:11 - anomaly_detection - INFO - Building features for BTC
+2025-12-09 22:14:11 - anomaly_detection - INFO - Loaded processed data for BTC: 8760 records
+2025-12-09 22:14:12 - anomaly_detection - INFO - Built 48 features, 8736 samples
+2025-12-09 22:14:15 - anomaly_detection - INFO - Saved features: data/features/BTC_features.csv
+2025-12-09 22:14:15 - anomaly_detection - INFO - Selected 21 features for Isolation Forest
+2025-12-09 22:14:15 - anomaly_detection - INFO - Isolation Forest model fitted
+2025-12-09 22:14:15 - anomaly_detection - INFO - Running Rolling MAD detector
+2025-12-09 22:14:16 - anomaly_detection - INFO - MAD detector found 615 anomalies
+2025-12-09 22:14:16 - anomaly_detection - INFO - Running Bollinger detector
+2025-12-09 22:14:16 - anomaly_detection - INFO - Bollinger detector found 210 anomalies
+2025-12-09 22:14:16 - anomaly_detection - INFO - Running CUSUM detector
+2025-12-09 22:14:16 - anomaly_detection - INFO - CUSUM detector found 0 change points
+2025-12-09 22:14:16 - anomaly_detection - INFO - Score fusion weights: {'isolation_forest': 0.4, 'rolling_mad': 0.25, 'bollinger': 0.2, 'cusum': 0.15}
+2025-12-09 22:14:16 - anomaly_detection - INFO - Composite score computed: 79 anomalies detected
+2025-12-09 22:14:34 - anomaly_detection - INFO - Generating all plots for BTC
+2025-12-09 22:14:54 - anomaly_detection - INFO - Saved timeline plot: reports/plots/BTC_timeline.png
+2025-12-09 22:14:55 - anomaly_detection - INFO - Saved heatmap: reports/plots/BTC_heatmap.png
+2025-12-09 22:15:14 - anomaly_detection - INFO - Saved comprehensive plot: reports/plots/BTC_comprehensive.png
+2025-12-09 22:15:16 - anomaly_detection - INFO - Saved detector comparison: reports/plots/BTC_detector_comparison.png
+2025-12-09 22:15:16 - anomaly_detection - INFO - All plots generated for BTC

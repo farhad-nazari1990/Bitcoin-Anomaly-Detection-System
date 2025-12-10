@@ -1,0 +1,51 @@
+project_name: crypto-fx-anomaly-detection
+random_state: 42
+n_jobs: -1
+data:
+  lookback_days: 365
+  frequency: 1h
+  validation_split: 0.2
+features:
+  return_periods:
+  - 1
+  - 4
+  - 12
+  - 24
+  volatility_window: 24
+  volume_window: 24
+  mad_window: 24
+isolation_forest:
+  n_estimators: 100
+  max_samples: 256
+  contamination: 0.05
+  max_features: 1.0
+  bootstrap: false
+rolling_mad:
+  window: 24
+  threshold_multiplier: 3.0
+  min_periods: 12
+bollinger:
+  window: 20
+  num_std: 2.0
+  zscore_threshold: 2.5
+cusum:
+  threshold: 3.0
+  drift: 0.5
+  reset_on_detection: true
+fusion:
+  weights:
+    isolation_forest: 0.4
+    rolling_mad: 0.25
+    bollinger: 0.2
+    cusum: 0.15
+  composite_threshold: 0.5
+classification:
+  volatility_spike_threshold: 0.03
+  volume_spike_threshold: 2.0
+  microstructure_threshold: 0.7
+visualization:
+  figsize:
+  - 16
+  - 10
+  dpi: 100
+  style: seaborn-v0_8-darkgrid

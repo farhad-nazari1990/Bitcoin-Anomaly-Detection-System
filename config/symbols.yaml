@@ -1,0 +1,7 @@
+symbols:
+- base_currency: USD
+  data_source: yfinance
+  name: Bitcoin
+  symbol: BTC
+  ticker: BTC-USD
+  type: crypto

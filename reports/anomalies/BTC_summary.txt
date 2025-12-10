@@ -1,0 +1,33 @@
+================================================================================
+BTC ANOMALY DETECTION SUMMARY
+================================================================================
+
+Analysis Period: 2023-01-02 00:00:00 to 2023-12-31 23:00:00
+Total Observations: 8,736
+Total Anomalies: 79
+Anomaly Rate: 0.90%
+
+DETECTOR BREAKDOWN:
+--------------------------------------------------------------------------------
+Isolation Forest: 437
+Rolling MAD:      615
+Bollinger Bands:  210
+CUSUM:            0
+
+CLASSIFICATION:
+--------------------------------------------------------------------------------
+volatility_spike: 78
+mixed: 1
+
+TOP 10 ANOMALIES:
+--------------------------------------------------------------------------------
+2023-06-12 13:00:00: Score=0.8148, Class=volatility_spike
+2023-11-06 03:00:00: Score=0.8142, Class=volatility_spike
+2023-12-22 11:00:00: Score=0.8135, Class=volatility_spike
+2023-11-16 17:00:00: Score=0.8130, Class=volatility_spike
+2023-07-02 13:00:00: Score=0.8126, Class=volatility_spike
+2023-09-19 17:00:00: Score=0.8117, Class=volatility_spike
+2023-09-12 19:00:00: Score=0.8104, Class=volatility_spike
+2023-10-14 15:00:00: Score=0.8101, Class=volatility_spike
+2023-09-06 14:00:00: Score=0.8089, Class=volatility_spike
+2023-10-13 19:00:00: Score=0.8087, Class=volatility_spike
